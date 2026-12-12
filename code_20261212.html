@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mozzo · 萧墨昼 | 跨次元独立创作者</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Noto Sans SC, Noto Sans JP & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- QRious for crisp client-side QR code generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', '"Noto Sans SC"', '"Noto Sans JP"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            midnight: '#07080f',
+            surface: '#0f121e',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', 'Noto Sans JP', sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes crimsonFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes crimsonPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1) translate(0, 0); }
+      50% { opacity: 0.85; transform: scale(1.12) translate(2%, -2%); }
+    }
+
+    .bg-crimson-obsidian {
+      background: linear-gradient(
+        130deg,
+        #050203 0%,
+        #180407 22%,
+        #4a0710 48%,
+        #090304 72%,
+        #7f0b19 92%,
+        #050203 100%
+      );
+      background-size: 320% 320%;
+      animation: crimsonFlow 16s ease-in-out infinite;
+    }
+
+    html:not(.dark) .bg-crimson-obsidian {
+      background: linear-gradient(
+        130deg,
+        #fff5f6 0%,
+        #ffe4e8 30%,
+        #fecdd3 55%,
+        #fff1f2 80%,
+        #fda4af 100%
+      );
+      background-size: 300% 300%;
+      animation: crimsonFlow 16s ease-in-out infinite;
+    }
+
+    .ambient-crimson-orb {
+      animation: crimsonPulse 10s ease-in-out infinite;
+    }
+
+    .bg-cyber-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(220, 38, 38, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(220, 38, 38, 0.08) 1px, transparent 1px);
+    }
+
+    html:not(.dark) .bg-cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(190, 18, 60, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(190, 18, 60, 0.08) 1px, transparent 1px);
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 1.2s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.45s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.35s; }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 16s linear infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blinkCursor 0.9s infinite;
+    }
+
+    .glass-card {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+  </style>
+</head>
+<body class="bg-crimson-obsidian text-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen relative selection:bg-red-600 selection:text-white">
+
+  <!-- Interactive Particle Canvas Background -->
+  <canvas id="particleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Subtle Grid Overlay & Animated Crimson Ambient Glow Orbs -->
+  <div class="fixed inset-0 bg-cyber-grid pointer-events-none z-0"></div>
+  <div class="ambient-crimson-orb fixed -top-32 -left-32 w-[28rem] h-[28rem] bg-red-600/25 dark:bg-red-700/30 rounded-full blur-[120px] pointer-events-none z-0"></div>
+  <div class="ambient-crimson-orb fixed -bottom-40 -right-32 w-[32rem] h-[32rem] bg-rose-800/20 dark:bg-red-900/30 rounded-full blur-[140px] pointer-events-none z-0" style="animation-delay: 3.5s;"></div>
+
+  <!-- Navigation -->
+  <header class="relative z-10">
+    <nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+      <a href="#top" class="font-mono font-semibold tracking-widest text-sm uppercase">
+        mozzo<span class="text-red-500">.</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-red-500 transition">About</a>
+        <a href="#works" class="hover:text-red-500 transition">Works</a>
+        <a href="#contact" class="hover:text-red-500 transition">Contact</a>
+      </div>
+      <button id="themeToggle" class="w-10 h-10 rounded-full glass-card border border-white/10 flex items-center justify-center hover:border-red-500/50 transition" aria-label="切换主题">
+        <span class="dark:hidden">🌙</span>
+        <span class="hidden dark:inline">☀️</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main id="top" class="relative z-10">
+    <section class="max-w-6xl mx-auto px-6 pt-16 md:pt-28 pb-24">
+      <p class="font-mono text-xs md:text-sm text-red-500 uppercase tracking-[0.35em] mb-6">
+        Cross-dimensional Independent Creator
+      </p>
+      <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.05] tracking-tight">
+        萧墨昼
+        <span class="block mt-3 text-slate-500 dark:text-slate-400 text-3xl md:text-5xl font-bold">mozzo</span>
+      </h1>
+      <p class="mt-8 max-w-2xl text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        UTAU / Vocaloid 创作、音源制作、视觉与网页工具。
+        在现实与虚构的缝隙里，做属于自己的东西。
+        <span class="cursor-blink text-red-500">_</span>
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#works" class="px-6 py-3 rounded-full bg-red-700 hover:bg-red-600 text-white text-sm font-medium transition shadow-lg shadow-red-900/30">
+          查看作品
+        </a>
+        <a href="#contact" class="px-6 py-3 rounded-full glass-card border border-white/15 hover:border-red-500/60 text-sm font-medium transition">
+          联系我
+        </a>
+      </div>
+
+      <!-- Equalizer -->
+      <div class="mt-16 flex items-end gap-1.5 h-10">
+        <span class="eq-bar w-1.5 h-full bg-red-600/80 rounded-full"></span>
+        <span class="eq-bar w-1.5 h-full bg-red-500/70 rounded-full"></span>
+        <span class="eq-bar w-1.5 h-full bg-rose-700/80 rounded-full"></span>
+        <span class="eq-bar w-1.5 h-full bg-red-400/60 rounded-full"></span>
+        <span class="eq-bar w-1.5 h-full bg-red-700/70 rounded-full"></span>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="max-w-6xl mx-auto px-6 py-20">
+      <div class="glass-card rounded-3xl border border-white/10 p-8 md:p-12 bg-white/5 dark:bg-black/20">
+        <h2 class="text-2xl md:text-3xl font-bold mb-6">About</h2>
+        <div class="grid md:grid-cols-2 gap-8 text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p>
+            独立创作者，长期进行 UTAU 音源制作、翻调、同人叙事与小型网页工具开发。
+            关注角色、声音、记忆与轮回主题。
+          </p>
+          <p lang="ja">
+            音声と物語をつくる人。自分のペースで、好きなものを形にしています。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section id="works" class="max-w-6xl mx-auto px-6 py-20">
+      <h2 class="text-2xl md:text-3xl font-bold mb-10">Works</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="glass-card rounded-2xl border border-white/10 p-6 bg-white/5 dark:bg-black/20 hover:-translate-y-1 transition">
+          <p class="font-mono text-xs text-red-500 mb-3">01 / UTAU</p>
+          <h3 class="text-xl font-semibold mb-2">音源与声库</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">制作、规约整理与多语言配布页面。</p>
+        </article>
+        <article class="glass-card rounded-2xl border border-white/10 p-6 bg-white/5 dark:bg-black/20 hover:-translate-y-1 transition">
+          <p class="font-mono text-xs text-red-500 mb-3">02 / STORY</p>
+          <h3 class="text-xl font-semibold mb-2">同人叙事</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">轮回、记忆、告别与双向救赎。</p>
+        </article>
+        <article class="glass-card rounded-2xl border border-white/10 p-6 bg-white/5 dark:bg-black/20 hover:-translate-y-1 transition">
+          <p class="font-mono text-xs text-red-500 mb-3">03 / WEB</p>
+          <h3 class="text-xl font-semibold mb-2">工具与页面</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">面向创作流程的轻量网页小工具。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="max-w-6xl mx-auto px-6 py-20">
+      <div class="glass-card rounded-3xl border border-white/10 p-8 md:p-12 bg-white/5 dark:bg-black/20 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold mb-3">Contact</h2>
+          <p class="text-slate-600 dark:text-slate-300">合作、转载许可、创作交流请邮件联系。</p>
+          <p class="mt-4 font-mono text-sm text-red-500">mozzo1472580@gmail.com</p>
+        </div>
+        <div class="w-32 h-32 bg-white p-2 rounded-2xl shrink-0">
+          <canvas id="qrCode" class="w-full h-full"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/10 mt-16">
+    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-mono">
+      <span>© 2026 mozzo / 萧墨昼</span>
+      <span>Made with quiet obsession.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Particle background
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function initParticles() {
+      const count = Math.min(70, Math.floor(window.innerWidth / 18));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.6 + 0.4
+      }));
+    }
+    initParticles();
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        const dx = p.x - mouseX;
+        const dy = p.y - mouseY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          p.x += dx / dist * 0.6;
+          p.y += dy / dist * 0.6;
+        }
+
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.55)';
+        ctx.fill();
+      });
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i];
+          const b = particles[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 110) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(190, 18, 60, ${0.12 * (1 - d / 110)})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    // QR code
+    new QRious({
+      element: document.getElementById('qrCode'),
+      value: 'mailto:mozzo1472580@gmail.com',
+      size: 112,
+      level: 'M'
+    });
+  </script>
+</body>
+</html>
