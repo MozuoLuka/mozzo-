@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- QRious for crisp client-side QR code generation -->
+  <!-- QRious for crisp client-side QR code generation without external image dependencies -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
 
   <script>
@@ -32,20 +32,34 @@
   </script>
 
   <style>
+    /* Custom subtle animations & scrollbars (supplementary to Tailwind) */
     body {
       font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', 'Noto Sans JP', sans-serif;
       overflow-x: hidden;
     }
 
+    /* Animated flowing red-and-black gradient background */
     @keyframes crimsonFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
     }
 
     @keyframes crimsonPulse {
-      0%, 100% { opacity: 0.45; transform: scale(1) translate(0, 0); }
-      50% { opacity: 0.85; transform: scale(1.12) translate(2%, -2%); }
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(1) translate(0, 0);
+      }
+      50% {
+        opacity: 0.85;
+        transform: scale(1.12) translate(2%, -2%);
+      }
     }
 
     .bg-crimson-obsidian {
@@ -79,19 +93,21 @@
       animation: crimsonPulse 10s ease-in-out infinite;
     }
 
+    /* Animated cyber grid background in crimson tint */
     .bg-cyber-grid {
       background-size: 44px 44px;
-      background-image:
+      background-image: 
         linear-gradient(to right, rgba(220, 38, 38, 0.08) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(220, 38, 38, 0.08) 1px, transparent 1px);
     }
 
     html:not(.dark) .bg-cyber-grid {
-      background-image:
+      background-image: 
         linear-gradient(to right, rgba(190, 18, 60, 0.08) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(190, 18, 60, 0.08) 1px, transparent 1px);
     }
 
+    /* Equalizer soundwave bars */
     @keyframes eqPulse {
       0%, 100% { transform: scaleY(0.35); }
       50% { transform: scaleY(1); }
@@ -105,6 +121,7 @@
     .eq-bar:nth-child(4) { animation-delay: 0.15s; }
     .eq-bar:nth-child(5) { animation-delay: 0.35s; }
 
+    /* Orbit ring rotation */
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -113,6 +130,7 @@
       animation: spinSlow 16s linear infinite;
     }
 
+    /* Blinking typewriter cursor */
     @keyframes blinkCursor {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
@@ -121,6 +139,7 @@
       animation: blinkCursor 0.9s infinite;
     }
 
+    /* Glassmorphism card sheen */
     .glass-card {
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -134,212 +153,1357 @@
 
   <!-- Subtle Grid Overlay & Animated Crimson Ambient Glow Orbs -->
   <div class="fixed inset-0 bg-cyber-grid pointer-events-none z-0"></div>
-  <div class="ambient-crimson-orb fixed -top-32 -left-32 w-[28rem] h-[28rem] bg-red-600/25 dark:bg-red-700/30 rounded-full blur-[120px] pointer-events-none z-0"></div>
-  <div class="ambient-crimson-orb fixed -bottom-40 -right-32 w-[32rem] h-[32rem] bg-rose-800/20 dark:bg-red-900/30 rounded-full blur-[140px] pointer-events-none z-0" style="animation-delay: 3.5s;"></div>
+  <div class="ambient-crimson-orb fixed -top-32 -left-32 w-[28rem] h-[28rem] bg-red-600/25 dark:bg-red-700/30 rounded-full blur-[130px] pointer-events-none z-0"></div>
+  <div class="ambient-crimson-orb fixed top-1/3 -right-32 w-[26rem] h-[26rem] bg-rose-600/20 dark:bg-rose-800/25 rounded-full blur-[140px] pointer-events-none z-0" style="animation-delay: -3.5s;"></div>
+  <div class="ambient-crimson-orb fixed -bottom-32 left-1/3 w-[30rem] h-[30rem] bg-red-500/20 dark:bg-red-900/35 rounded-full blur-[140px] pointer-events-none z-0" style="animation-delay: -7s;"></div>
 
-  <!-- Navigation -->
-  <header class="relative z-10">
-    <nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
-      <a href="#top" class="font-mono font-semibold tracking-widest text-sm uppercase">
-        mozzo<span class="text-red-500">.</span>
+  <!-- Top Navigation / Quick Status Header -->
+  <header class="sticky top-0 z-30 glass-card bg-white/75 dark:bg-[#080304]/75 border-b border-rose-200/70 dark:border-red-500/20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-red-600 via-rose-500 to-amber-400 shadow-[0_0_12px_rgba(220,38,38,0.9)] group-hover:scale-125 transition-transform"></span>
+        <span class="font-mono font-bold tracking-wider text-base sm:text-lg bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-red-700 to-rose-700 dark:from-white dark:via-red-200 dark:to-rose-400">
+          MOZZO.HUB
+        </span>
       </a>
-      <div class="hidden md:flex items-center gap-8 text-sm text-slate-600 dark:text-slate-300">
-        <a href="#about" class="hover:text-red-500 transition">About</a>
-        <a href="#works" class="hover:text-red-500 transition">Works</a>
-        <a href="#contact" class="hover:text-red-500 transition">Contact</a>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Multi-Language Switcher Pill (ZH / EN / JA) -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-slate-900/5 dark:bg-white/5 border border-rose-200/80 dark:border-red-500/25" role="group" aria-label="Language Switcher">
+          <button onclick="setLanguage('zh')" data-lang-btn="zh" class="lang-btn px-2 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-semibold transition-all">
+            中文
+          </button>
+          <button onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-semibold transition-all">
+            EN
+          </button>
+          <button onclick="setLanguage('ja')" data-lang-btn="ja" class="lang-btn px-2 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-semibold transition-all">
+            日本語
+          </button>
+        </div>
+
+        <!-- Quick Bio Copy Button -->
+        <button onclick="copyAllBioLinks()" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/5 dark:hover:bg-red-500/15 border border-rose-200 dark:border-red-500/20 transition-all flex items-center gap-1.5 active:scale-95" data-i18n-title="navCopyTitle" title="一键复制全平台简介合集">
+          <svg class="w-4 h-4 text-red-500 dark:text-red-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          <span class="hidden md:inline" data-i18n="navCopyBtn">复制合集</span>
+        </button>
+
+        <!-- QR Code Modal Trigger -->
+        <button onclick="openQrModal('hub')" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/5 dark:hover:bg-red-500/15 border border-rose-200 dark:border-red-500/20 transition-all flex items-center gap-1.5 active:scale-95" data-i18n-title="navQrTitle" title="移动端扫码直达">
+          <svg class="w-4 h-4 text-rose-500 dark:text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+          </svg>
+          <span class="hidden md:inline" data-i18n="navQrBtn">扫码直达</span>
+        </button>
+
+        <!-- Contact / Message Modal Trigger -->
+        <button onclick="openContactModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-lg shadow-red-600/30 transition-all flex items-center gap-1.5 active:scale-95">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          <span data-i18n="navContactBtn">留言 / 合作</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button onclick="toggleTheme()" id="themeToggleBtn" class="p-2 rounded-xl bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/5 dark:hover:bg-red-500/15 border border-rose-200 dark:border-red-500/20 transition-all active:scale-95" data-i18n-title="themeBtnTitle" aria-label="切换明暗主题" title="切换暗色/亮色视觉">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 text-amber-300 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 text-rose-600 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
       </div>
-      <button id="themeToggle" class="w-10 h-10 rounded-full glass-card border border-white/10 flex items-center justify-center hover:border-red-500/50 transition" aria-label="切换主题">
-        <span class="dark:hidden">🌙</span>
-        <span class="hidden dark:inline">☀️</span>
-      </button>
-    </nav>
+    </div>
   </header>
 
-  <!-- Hero -->
-  <main id="top" class="relative z-10">
-    <section class="max-w-6xl mx-auto px-6 pt-16 md:pt-28 pb-24">
-      <p class="font-mono text-xs md:text-sm text-red-500 uppercase tracking-[0.35em] mb-6">
-        Cross-dimensional Independent Creator
-      </p>
-      <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.05] tracking-tight">
-        萧墨昼
-        <span class="block mt-3 text-slate-500 dark:text-slate-400 text-3xl md:text-5xl font-bold">mozzo</span>
-      </h1>
-      <p class="mt-8 max-w-2xl text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-        UTAU / Vocaloid 创作、音源制作、视觉与网页工具。
-        在现实与虚构的缝隙里，做属于自己的东西。
-        <span class="cursor-blink text-red-500">_</span>
-      </p>
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-20 space-y-12">
 
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a href="#works" class="px-6 py-3 rounded-full bg-red-700 hover:bg-red-600 text-white text-sm font-medium transition shadow-lg shadow-red-900/30">
-          查看作品
-        </a>
-        <a href="#contact" class="px-6 py-3 rounded-full glass-card border border-white/15 hover:border-red-500/60 text-sm font-medium transition">
-          联系我
-        </a>
-      </div>
+    <!-- 1. HERO SECTION: Dynamic Profile Card -->
+    <section class="glass-card relative overflow-hidden rounded-3xl bg-white/85 dark:bg-[#0d0507]/80 border border-rose-200/80 dark:border-red-500/25 p-6 sm:p-10 shadow-2xl shadow-red-950/20 dark:shadow-black/70">
+      <!-- Top Decorative Accent Line -->
+      <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-red-700 via-rose-500 to-red-600"></div>
 
-      <!-- Equalizer -->
-      <div class="mt-16 flex items-end gap-1.5 h-10">
-        <span class="eq-bar w-1.5 h-full bg-red-600/80 rounded-full"></span>
-        <span class="eq-bar w-1.5 h-full bg-red-500/70 rounded-full"></span>
-        <span class="eq-bar w-1.5 h-full bg-rose-700/80 rounded-full"></span>
-        <span class="eq-bar w-1.5 h-full bg-red-400/60 rounded-full"></span>
-        <span class="eq-bar w-1.5 h-full bg-red-700/70 rounded-full"></span>
-      </div>
-    </section>
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-7 sm:gap-9">
+        <!-- Geometric / Soundwave Interactive Avatar Badge -->
+        <div class="relative shrink-0 group cursor-pointer" onclick="triggerAvatarPulse()" data-i18n-title="avatarPulseTitle" title="点击触发声波共鸣">
+          <!-- Outer rotating cyber ring -->
+          <div id="avatarRing" class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl p-[2px] bg-gradient-to-tr from-red-600 via-rose-500 to-amber-500 shadow-[0_0_32px_rgba(220,38,38,0.45)] transition-transform duration-500 group-hover:scale-105">
+            <div class="w-full h-full rounded-[22px] bg-[#090304] flex flex-col items-center justify-center relative overflow-hidden">
+              <!-- Subtle geometric grid inside emblem -->
+              <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="38" stroke="url(#grad1)" stroke-width="1" stroke-dasharray="4 4" class="animate-spin-slow" style="transform-origin: 50px 50px;" />
+                <polygon points="50,12 85,32 85,68 50,88 15,68 15,32" stroke="#f43f5e" stroke-width="0.9" fill="none" />
+                <defs>
+                  <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#dc2626" />
+                    <stop offset="50%" stop-color="#f43f5e" />
+                    <stop offset="100%" stop-color="#fb7185" />
+                  </linearGradient>
+                </defs>
+              </svg>
 
-    <!-- About -->
-    <section id="about" class="max-w-6xl mx-auto px-6 py-20">
-      <div class="glass-card rounded-3xl border border-white/10 p-8 md:p-12 bg-white/5 dark:bg-black/20">
-        <h2 class="text-2xl md:text-3xl font-bold mb-6">About</h2>
-        <div class="grid md:grid-cols-2 gap-8 text-slate-600 dark:text-slate-300 leading-relaxed">
-          <p>
-            独立创作者，长期进行 UTAU 音源制作、翻调、同人叙事与小型网页工具开发。
-            关注角色、声音、记忆与轮回主题。
-          </p>
-          <p lang="ja">
-            音声と物語をつくる人。自分のペースで、好きなものを形にしています。
-          </p>
+              <!-- Monogram & Soundwave -->
+              <span class="relative z-10 font-mono text-2xl sm:text-3xl font-extrabold tracking-tighter bg-clip-text text-transparent bg-gradient-to-br from-white via-rose-200 to-red-400">
+                MZ
+              </span>
+              <!-- Animated Equalizer -->
+              <div class="relative z-10 flex items-end gap-1 h-4 mt-1.5">
+                <span class="eq-bar w-1 h-full bg-red-500 rounded-full"></span>
+                <span class="eq-bar w-1 h-full bg-rose-400 rounded-full"></span>
+                <span class="eq-bar w-1 h-full bg-amber-400 rounded-full"></span>
+                <span class="eq-bar w-1 h-full bg-rose-400 rounded-full"></span>
+                <span class="eq-bar w-1 h-full bg-red-500 rounded-full"></span>
+              </div>
+            </div>
+          </div>
+          <!-- Online / Creative Pulse Dot -->
+          <span class="absolute -bottom-1 -right-1 flex h-5 w-5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-5 w-5 bg-red-500 border-2 border-white dark:border-[#0d0507]"></span>
+          </span>
+        </div>
+
+        <!-- Identity & Bio Details -->
+        <div class="flex-1 text-center md:text-left space-y-4">
+          <!-- Status Badge Row -->
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-red-500/15 text-red-700 dark:text-rose-300 border border-red-500/30">
+              <span class="text-red-500">✦</span> <span data-i18n="heroStatusBadge">创作进行中 / Creative Mode</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-rose-500/10 text-rose-700 dark:text-rose-200 border border-rose-500/25">
+              <span>🌐</span> <span data-i18n="heroGlobalBadge">中国活跃 · 面向国际市场 / CN & Global</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-slate-500/10 text-slate-600 dark:text-rose-200/80 border border-rose-500/20">
+              UID · 145941908
+            </span>
+          </div>
+
+          <!-- Primary Title & Alias -->
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-center md:justify-start gap-2 sm:gap-3.5">
+              <h1 class="text-4xl sm:text-5xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-red-700 to-rose-800 dark:from-white dark:via-rose-100 dark:to-red-400">
+                mozzo
+              </h1>
+              <span class="text-lg sm:text-xl font-bold text-red-600 dark:text-rose-400 tracking-wide">
+                / 萧墨昼
+              </span>
+            </div>
+            <p class="mt-1.5 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300" data-i18n="heroRoleSubtitle">
+              萧墨昼 · 独立创作者 / 视频制作 / 跨文化国际内容探索
+            </p>
+          </div>
+
+          <!-- Typewriter Dynamic Signature -->
+          <div class="min-h-[28px] flex items-center justify-center md:justify-start">
+            <div class="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-rose-50/90 dark:bg-red-950/35 border border-rose-200/80 dark:border-red-500/25 font-mono text-xs sm:text-sm text-slate-700 dark:text-rose-200">
+              <span class="text-red-500 mr-2">&gt;</span>
+              <span id="typewriterText"></span>
+              <span class="cursor-blink ml-0.5 inline-block w-1.5 h-4 bg-red-500"></span>
+            </div>
+          </div>
+
+          <!-- Quick Action Pills -->
+          <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+            <button onclick="copyAllBioLinks()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-lg shadow-red-600/30 transition-all flex items-center gap-2 active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+              </svg>
+              <span data-i18n="heroCopyBioBtn">一键复制全平台 Bio 合集</span>
+            </button>
+
+            <button onclick="openQrModal('hub')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/5 dark:hover:bg-red-500/15 text-slate-800 dark:text-slate-200 border border-rose-200 dark:border-red-500/25 transition-all flex items-center gap-2 active:scale-95">
+              <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+              </svg>
+              <span data-i18n="heroQrCardBtn">生成手机扫码名片</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Works -->
-    <section id="works" class="max-w-6xl mx-auto px-6 py-20">
-      <h2 class="text-2xl md:text-3xl font-bold mb-10">Works</h2>
-      <div class="grid md:grid-cols-3 gap-6">
-        <article class="glass-card rounded-2xl border border-white/10 p-6 bg-white/5 dark:bg-black/20 hover:-translate-y-1 transition">
-          <p class="font-mono text-xs text-red-500 mb-3">01 / UTAU</p>
-          <h3 class="text-xl font-semibold mb-2">音源与声库</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400">制作、规约整理与多语言配布页面。</p>
+    <!-- 2. CORE FOUR SOCIAL & CREATOR PORTALS -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-red-500 to-rose-600"></span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight" data-i18n="portalsHeading">次元传送门 · 官方阵地</h2>
+        </div>
+        <span class="text-xs font-mono text-slate-500 dark:text-rose-300/70" data-i18n="portalsBadge">4 GLOBAL PLATFORMS</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Portal 1: YouTube (@mozzomozzo-l3n) -->
+        <article class="group relative glass-card rounded-3xl bg-white/85 dark:bg-[#0e0608]/80 border border-rose-200/80 dark:border-red-500/20 hover:border-red-500/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_-10px_rgba(239,68,68,0.38)] flex flex-col justify-between overflow-hidden">
+          <!-- Subtle Red Ambient Glow -->
+          <div class="absolute -right-12 -top-12 w-40 h-40 bg-red-600/15 group-hover:bg-red-600/25 rounded-full blur-2xl transition-all pointer-events-none"></div>
+
+          <div class="space-y-4 relative z-10">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <!-- YouTube Brand Icon -->
+                <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-500 shadow-inner group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">YouTube</h3>
+                    <span class="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/20" data-i18n="ytTag">Global Video</span>
+                  </div>
+                  <p class="font-mono text-xs sm:text-sm text-red-600 dark:text-red-400 mt-0.5">@mozzomozzo-l3n</p>
+                </div>
+              </div>
+
+              <!-- Quick QR trigger for YouTube -->
+              <button onclick="openQrModal('youtube')" class="p-2 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-500/10 transition-colors" data-i18n-title="ytQrTitle" title="显示 YouTube 二维码">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="ytDesc">
+              面向全球观众的影音作品集与长视频主频道。收录高画质视频剪辑、视觉实验与跨次元深度创作企划。
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-white/10 flex items-center gap-2.5 relative z-10">
+            <button onclick="copySingleLink('https://youtube.com/@mozzomozzo-l3n?si=jXRE8PXlpPYvZU0v', 'youtube')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+              <span data-i18n="copyLinkBtn">一键复制链接</span>
+            </button>
+            <a href="https://youtube.com/@mozzomozzo-l3n?si=jXRE8PXlpPYvZU0v" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 hover:bg-red-500 text-white shadow-md shadow-red-600/25 transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <span data-i18n="visitBtn">前往主页</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+            </a>
+          </div>
         </article>
-        <article class="glass-card rounded-2xl border border-white/10 p-6 bg-white/5 dark:bg-black/20 hover:-translate-y-1 transition">
-          <p class="font-mono text-xs text-red-500 mb-3">02 / STORY</p>
-          <h3 class="text-xl font-semibold mb-2">同人叙事</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400">轮回、记忆、告别与双向救赎。</p>
+
+        <!-- Portal 2: Niconico (萧墨昼 / ID: 145941908) -->
+        <article class="group relative glass-card rounded-3xl bg-white/85 dark:bg-[#0e0608]/80 border border-rose-200/80 dark:border-red-500/20 hover:border-rose-300/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_-10px_rgba(244,63,94,0.25)] flex flex-col justify-between overflow-hidden">
+          <!-- Monochrome Danmaku-inspired Ambient Glow -->
+          <div class="absolute -right-12 -top-12 w-40 h-40 bg-slate-400/15 dark:bg-white/10 group-hover:bg-white/15 rounded-full blur-2xl transition-all pointer-events-none"></div>
+
+          <div class="space-y-4 relative z-10">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <!-- Niconico Stylized TV Icon -->
+                <div class="w-12 h-12 rounded-2xl bg-slate-900 dark:bg-white/10 border border-slate-700 dark:border-white/25 flex items-center justify-center text-white shadow-inner group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 3l5 4 5-4M4 7h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z" />
+                    <circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none" />
+                    <circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none" />
+                    <path stroke-linecap="round" d="M10 15.5c1.2.8 2.8.8 4 0" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Niconico ニコニコ</h3>
+                    <span class="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-md bg-slate-500/15 text-slate-700 dark:text-slate-200 border border-slate-500/25" data-i18n="nicoTag">JP / ACG</span>
+                  </div>
+                  <p class="font-mono text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">萧墨昼 / ID: 145941908</p>
+                </div>
+              </div>
+
+              <!-- Quick QR trigger for Niconico -->
+              <button onclick="openQrModal('niconico')" class="p-2 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-500/10 transition-colors" data-i18n-title="nicoQrTitle" title="显示 Niconico 二维码">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="nicoDesc">
+              日本 Niconico 动画投稿与二次元核心创作据点。在弹幕共振中分享 MAD、音MAD 与亚文化灵感。
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-white/10 flex items-center gap-2.5 relative z-10">
+            <button onclick="copySingleLink('https://www.nicovideo.jp/user/145941908?ref=androidapp_other', 'niconico')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+              <span data-i18n="copyLinkBtn">一键复制链接</span>
+            </button>
+            <a href="https://www.nicovideo.jp/user/145941908?ref=androidapp_other" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <span data-i18n="visitBtn">前往主页</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+            </a>
+          </div>
         </article>
-        <article class="glass-card rounded-2xl border border-white/10 p-6 bg-white/5 dark:bg-black/20 hover:-translate-y-1 transition">
-          <p class="font-mono text-xs text-red-500 mb-3">03 / WEB</p>
-          <h3 class="text-xl font-semibold mb-2">工具与页面</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400">面向创作流程的轻量网页小工具。</p>
+
+        <!-- Portal 3: X / Twitter (@mozzo147258) -->
+        <article class="group relative glass-card rounded-3xl bg-white/85 dark:bg-[#0e0608]/80 border border-rose-200/80 dark:border-red-500/20 hover:border-sky-400/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_-10px_rgba(56,189,248,0.28)] flex flex-col justify-between overflow-hidden">
+          <!-- Sky-Cyan & Monochrome Ambient Glow -->
+          <div class="absolute -right-12 -top-12 w-40 h-40 bg-sky-400/10 group-hover:bg-sky-400/20 rounded-full blur-2xl transition-all pointer-events-none"></div>
+
+          <div class="space-y-4 relative z-10">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <!-- X (Twitter) Brand Icon -->
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-500 dark:text-sky-300 shadow-inner group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">X (Twitter)</h3>
+                    <span class="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/25" data-i18n="xTag">Global Feed</span>
+                  </div>
+                  <p class="font-mono text-xs sm:text-sm text-sky-600 dark:text-sky-300 mt-0.5">@mozzo147258</p>
+                </div>
+              </div>
+
+              <!-- Quick QR trigger for X -->
+              <button onclick="openQrModal('x')" class="p-2 rounded-xl text-slate-400 hover:text-sky-400 hover:bg-sky-500/10 transition-colors" data-i18n-title="xQrTitle" title="显示 X 主页二维码">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="xDesc">
+              国际化社交动态、WIP 工程预览与灵感速记。连接海外创作者社区与实时跨语境互动。
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-white/10 flex items-center gap-2.5 relative z-10">
+            <button onclick="copySingleLink('https://x.com/mozzo147258', 'x')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+              <span data-i18n="copyLinkBtn">一键复制链接</span>
+            </button>
+            <a href="https://x.com/mozzo147258" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-md shadow-sky-500/25 transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <span data-i18n="visitBtn">前往主页</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+            </a>
+          </div>
         </article>
+
+        <!-- Portal 4: 小红书 / XHS (https://xhslink.com/o/9i6LH5iq1FO) -->
+        <article class="group relative glass-card rounded-3xl bg-white/85 dark:bg-[#0e0608]/80 border border-rose-200/80 dark:border-red-500/20 hover:border-rose-500/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_-10px_rgba(244,63,94,0.38)] flex flex-col justify-between overflow-hidden">
+          <!-- Crimson / Coral Red Ambient Glow -->
+          <div class="absolute -right-12 -top-12 w-40 h-40 bg-rose-500/15 group-hover:bg-rose-500/25 rounded-full blur-2xl transition-all pointer-events-none"></div>
+
+          <div class="space-y-4 relative z-10">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <!-- Xiaohongshu Stylized Emblem -->
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/35 flex items-center justify-center text-rose-500 shadow-inner group-hover:scale-105 transition-transform">
+                  <span class="font-black text-sm tracking-tighter">小红书</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="xhsTitle">小红书 / REDnote</h3>
+                    <span class="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-md bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/25" data-i18n="xhsTag">CN Base</span>
+                  </div>
+                  <p class="font-mono text-xs sm:text-sm text-rose-600 dark:text-rose-400 mt-0.5">mozzo · 萧墨昼</p>
+                </div>
+              </div>
+
+              <!-- Quick QR trigger for Xiaohongshu (Super helpful for mobile app scan) -->
+              <button onclick="openQrModal('xhs')" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors" data-i18n-title="xhsQrTitle" title="显示小红书扫码直达">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="xhsDesc">
+              中文主活跃阵地。分享图文视觉笔记、创作幕后花絮、调色灵感与高浓度日常记录。
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-white/10 flex items-center gap-2.5 relative z-10">
+            <button onclick="copySingleLink('https://xhslink.com/o/9i6LH5iq1FO', 'xhs')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+              <span data-i18n="copyLinkBtn">一键复制链接</span>
+            </button>
+            <a href="https://xhslink.com/o/9i6LH5iq1FO" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/25 transition-all flex items-center justify-center gap-1.5 active:scale-95">
+              <span data-i18n="visitBtn">前往主页</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="max-w-6xl mx-auto px-6 py-20">
-      <div class="glass-card rounded-3xl border border-white/10 p-8 md:p-12 bg-white/5 dark:bg-black/20 flex flex-col md:flex-row items-center justify-between gap-8">
-        <div>
-          <h2 class="text-2xl md:text-3xl font-bold mb-3">Contact</h2>
-          <p class="text-slate-600 dark:text-slate-300">合作、转载许可、创作交流请邮件联系。</p>
-          <p class="mt-4 font-mono text-sm text-red-500">mozzo1472580@gmail.com</p>
+    <!-- 3. FEATURED SHOWCASE SECTION -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-rose-500 to-red-700"></span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight" data-i18n="showcaseHeading">精选动态 · Featured Showcase</h2>
         </div>
-        <div class="w-32 h-32 bg-white p-2 rounded-2xl shrink-0">
-          <canvas id="qrCode" class="w-full h-full"></canvas>
+        <span class="text-xs font-mono text-red-500 dark:text-rose-400">LATEST RELEASE</span>
+      </div>
+
+      <div class="glass-card rounded-3xl bg-white/85 dark:bg-[#0d0507]/80 border border-rose-200/80 dark:border-red-500/25 p-6 sm:p-8 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          
+          <!-- Visual Preview Banner (SVG Cyber-Visual Cover) -->
+          <div class="lg:col-span-5 relative group rounded-2xl overflow-hidden border border-rose-200 dark:border-red-500/25 aspect-video bg-[#080203] flex items-center justify-center">
+            <svg class="w-full h-full object-cover" viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="225" fill="#080203"/>
+              <circle cx="320" cy="40" r="110" fill="#dc2626" fill-opacity="0.28"/>
+              <circle cx="80" cy="190" r="100" fill="#f43f5e" fill-opacity="0.22"/>
+              <path d="M0 160 Q 100 110, 200 155 T 400 130" stroke="#fb7185" stroke-width="2" fill="none"/>
+              <path d="M0 175 Q 120 130, 220 170 T 400 150" stroke="#dc2626" stroke-width="1.5" stroke-opacity="0.8" fill="none"/>
+              <rect x="24" y="24" width="96" height="24" rx="12" fill="#ef4444" fill-opacity="0.25" stroke="#ef4444" stroke-opacity="0.6"/>
+              <text x="72" y="40" fill="#fecaca" font-family="monospace" font-size="10" text-anchor="middle">YOUTUBE ARCHIVE</text>
+              <text x="200" y="108" fill="#ffffff" font-family="monospace" font-weight="bold" font-size="22" text-anchor="middle" letter-spacing="3">MOZZO // 2026</text>
+              <text x="200" y="130" fill="#fda4af" font-family="sans-serif" font-size="11" text-anchor="middle">萧墨昼 · CROSS-BORDER VISUALS</text>
+            </svg>
+
+            <!-- Play Overlay Button -->
+            <a href="https://youtube.com/@mozzomozzo-l3n?si=jXRE8PXlpPYvZU0v" target="_blank" rel="noopener noreferrer" class="absolute inset-0 bg-black/30 opacity-90 group-hover:bg-black/20 transition-all flex items-center justify-center" aria-label="前往 YouTube 观看精选视频">
+              <div class="w-14 h-14 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-[0_0_25px_rgba(239,68,68,0.7)] group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </a>
+          </div>
+
+          <!-- Showcase Metadata & Expandable Synopsis -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25" data-i18n="showcaseBadge">
+                YouTube 最新动态
+              </span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <span data-i18n="showcaseDate">2026年12月1日 发布</span>
+              </span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug" data-i18n="showcaseTitle">
+              【萧墨昼 / mozzo】次元边界重构：2026 冬季特别影像与创作手记
+            </h3>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="showcaseDesc">
+              本期视频收录了近期在动态视觉、音画同步与跨文化亚文化剪辑上的全新尝试。欢迎前往频道观看完整高清版本，并在评论区留下你的弹幕与反馈！
+            </p>
+
+            <!-- Expandable Production Notes -->
+            <div id="showcaseDetails" class="hidden rounded-2xl bg-rose-50/90 dark:bg-red-950/30 border border-rose-200/80 dark:border-red-500/20 p-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
+              <p class="font-semibold text-red-600 dark:text-rose-300" data-i18n="showcaseNotesTitle">✦ 跨国同步分发与制作说明：</p>
+              <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-400">
+                <li data-i18n="showcaseNote1">国际主线高清完整版已同步更新至 YouTube (@mozzomozzo-l3n)</li>
+                <li data-i18n="showcaseNote2">日本二次元弹幕互动版本同步投递至 Niconico (ID: 145941908)</li>
+                <li data-i18n="showcaseNote3">分镜草图、工程调色参数及日常花絮已发布于小红书与 X (@mozzo147258)</li>
+              </ul>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <a href="https://youtube.com/@mozzomozzo-l3n?si=jXRE8PXlpPYvZU0v" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/30 transition-all inline-flex items-center gap-2 active:scale-95">
+                <span data-i18n="showcaseWatchBtn">前往 YouTube 观看</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </a>
+
+              <button onclick="toggleShowcaseDetails()" id="toggleDetailsBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/5 dark:hover:bg-red-500/15 text-slate-700 dark:text-slate-200 border border-rose-200 dark:border-red-500/20 transition-all inline-flex items-center gap-1.5 active:scale-95">
+                <span id="toggleDetailsLabel" data-i18n="showcaseExpandBtn">展开作品简介</span>
+                <svg id="toggleDetailsIcon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="relative z-10 border-t border-white/10 mt-16">
-    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-mono">
-      <span>© 2026 mozzo / 萧墨昼</span>
-      <span>Made with quiet obsession.</span>
+  <!-- 4. FOOTER -->
+  <footer class="relative z-10 border-t border-rose-200/80 dark:border-red-500/20 bg-white/70 dark:bg-[#070203]/85 glass-card">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-mono">
+          © 2026 mozzo (萧墨昼). All Rights Reserved.
+        </p>
+        <p class="text-xs font-mono text-slate-500 dark:text-rose-300/80">
+          <span data-i18n="footerContactLabel">国际商务与创作联络：</span><a href="mailto:mozzo1472580@gmail.com" class="underline decoration-red-500/60 hover:text-red-500 dark:hover:text-rose-300 transition-colors">mozzo1472580@gmail.com</a>
+        </p>
+      </div>
+
+      <!-- Quick Platform Icon Shortcuts -->
+      <div class="flex items-center gap-3">
+        <!-- YouTube -->
+        <a href="https://youtube.com/@mozzomozzo-l3n?si=jXRE8PXlpPYvZU0v" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-900/5 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-500/10 transition-all" title="YouTube (@mozzomozzo-l3n)">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+        <!-- Niconico -->
+        <a href="https://www.nicovideo.jp/user/145941908?ref=androidapp_other" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-900/5 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/10 transition-all" title="Niconico (ID: 145941908)">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 3l5 4 5-4M4 7h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z" />
+            <circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <!-- X -->
+        <a href="https://x.com/mozzo147258" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-900/5 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-sky-500 dark:hover:text-sky-300 hover:bg-sky-500/10 transition-all" title="X (@mozzo147258)">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <!-- Xiaohongshu -->
+        <a href="https://xhslink.com/o/9i6LH5iq1FO" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded-xl bg-slate-900/5 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 hover:bg-rose-500/10 transition-all text-xs font-bold" title="小红书 / REDnote">
+          小红书
+        </a>
+      </div>
     </div>
   </footer>
 
+  <!-- MODAL 1: QR CODE GENERATOR & MOBILE SCANNER -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#110608] border border-rose-200 dark:border-red-500/25 p-6 shadow-2xl space-y-5 relative animate-[fadeIn_0.2s_ease-out]">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="qrModalTitle">移动端扫码直达</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="qrModalSubtitle">使用手机相机或对应 App 扫描下方二维码</p>
+        </div>
+        <button onclick="closeQrModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-500/10 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Platform Switcher Tabs inside QR Modal -->
+      <div class="grid grid-cols-5 gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-xs font-medium">
+        <button onclick="updateQrPlatform('hub')" data-qr-tab="hub" data-i18n="qrTabHub" class="qr-tab py-2 rounded-xl transition-all">本页</button>
+        <button onclick="updateQrPlatform('xhs')" data-qr-tab="xhs" data-i18n="qrTabXhs" class="qr-tab py-2 rounded-xl transition-all">小红书</button>
+        <button onclick="updateQrPlatform('niconico')" data-qr-tab="niconico" class="qr-tab py-2 rounded-xl transition-all">Nico</button>
+        <button onclick="updateQrPlatform('youtube')" data-qr-tab="youtube" class="qr-tab py-2 rounded-xl transition-all">YT</button>
+        <button onclick="updateQrPlatform('x')" data-qr-tab="x" class="qr-tab py-2 rounded-xl transition-all">X</button>
+      </div>
+
+      <!-- QR Canvas Display Container -->
+      <div class="flex flex-col items-center justify-center p-6 rounded-2xl bg-rose-50/70 dark:bg-[#070203] border border-rose-200/80 dark:border-red-500/20 space-y-3">
+        <div class="p-3 bg-white rounded-2xl shadow-md">
+          <canvas id="qrCanvas" class="block"></canvas>
+        </div>
+        <div class="text-center">
+          <p id="qrPlatformTitle" class="text-sm font-bold text-slate-900 dark:text-white">mozzo · 个人导航主页</p>
+          <p id="qrPlatformUrl" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 break-all max-w-xs mt-1"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="copyCurrentQrUrl()" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-md shadow-red-600/25 transition-all active:scale-95" data-i18n="qrCopyBtn">
+          复制当前二维码链接
+        </button>
+        <button onclick="closeQrModal()" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/5 dark:bg-white/5 hover:bg-slate-900/10 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 transition-all" data-i18n="closeBtn">
+          关闭
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CONTACT / MESSAGE FORM -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#110608] border border-rose-200 dark:border-red-500/25 p-6 shadow-2xl space-y-5 relative">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="contactModalTitle">留言与国际合作 · Contact</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="contactModalSubtitle">向 mozzo (萧墨昼) 发送跨国企划邀请或次元电波</p>
+        </div>
+        <button onclick="closeContactModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-red-500/10 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Quick Copy Creator Handle / Email Card -->
+      <div class="p-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <p class="text-[11px] font-mono text-red-600 dark:text-rose-300" data-i18n="contactEmailLabel">CREATOR EMAIL / 合作邮箱</p>
+          <a id="directMailtoLink" href="mailto:mozzo1472580@gmail.com?subject=Collaboration%20Inquiry%20for%20mozzo" class="text-xs sm:text-sm font-mono font-semibold text-slate-900 dark:text-white hover:text-red-500 dark:hover:text-rose-300 transition-colors truncate block">
+            mozzo1472580@gmail.com
+          </a>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a id="directMailtoBtn" href="mailto:mozzo1472580@gmail.com?subject=Collaboration%20Inquiry%20for%20mozzo" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-slate-800 dark:text-white border border-red-500/20 transition-all active:scale-95" data-i18n="sendMailBtn" title="直接唤起邮件客户端">
+            发邮件
+          </a>
+          <button onclick="copySingleLink('mozzo1472580@gmail.com', 'email')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-500 text-white transition-all active:scale-95" data-i18n="copyEmailBtn">
+            复制邮箱
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Message Form -->
+      <form onsubmit="handleContactSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1" data-i18n="formNameLabel">你的称呼 / ID / 地区</label>
+          <input type="text" id="senderName" required data-i18n-placeholder="formNamePlaceholder" placeholder="例如：来自 Tokyo / LA 的观众或品牌方" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-rose-50/70 dark:bg-white/5 border border-rose-200 dark:border-red-500/20 focus:outline-none focus:border-red-500 text-slate-900 dark:text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1" data-i18n="formTopicLabel">合作类型 / 留言主题</label>
+          <select id="messageTopic" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-rose-50/70 dark:bg-[#1b090c] border border-rose-200 dark:border-red-500/20 focus:outline-none focus:border-red-500 text-slate-900 dark:text-white">
+            <option value="opt1" data-i18n="topicOpt1">国际视频联合创作 / 跨区企划联动</option>
+            <option value="opt2" data-i18n="topicOpt2">剪辑 / 视觉委托 / 品牌推广咨询</option>
+            <option value="opt3" data-i18n="topicOpt3">粉丝应援 / 作品反馈</option>
+            <option value="opt4" data-i18n="topicOpt4">其他跨次元交流</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1" data-i18n="formMsgLabel">留言内容</label>
+          <textarea id="messageContent" rows="3" required data-i18n-placeholder="formMsgPlaceholder" placeholder="支持中文 / English / 日本語 留言..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-rose-50/70 dark:bg-white/5 border border-rose-200 dark:border-red-500/20 focus:outline-none focus:border-red-500 text-slate-900 dark:text-white resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-lg shadow-red-600/30 transition-all active:scale-95" data-i18n="formSubmitBtn">
+          发送快捷留言并生成回执
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION (Replaces alert() cleanly) -->
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"></div>
+
   <script>
-    // Theme toggle
-    const themeToggle = document.getElementById('themeToggle');
-    themeToggle.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-    });
+    // ==========================================
+    // 1. MULTI-LANGUAGE I18N DICTIONARY (ZH / EN / JA)
+    // ==========================================
+    const I18N = {
+      zh: {
+        pageTitle: 'mozzo · 萧墨昼 | 跨次元独立创作者 · 国际内容枢纽',
+        navCopyBtn: '复制合集',
+        navCopyTitle: '一键复制全平台简介合集',
+        navQrBtn: '扫码直达',
+        navQrTitle: '移动端扫码直达',
+        navContactBtn: '留言 / 合作',
+        themeBtnTitle: '切换暗色/亮色视觉',
+        avatarPulseTitle: '点击触发声波共鸣',
+        heroStatusBadge: '创作进行中 / Creative Mode',
+        heroGlobalBadge: '中国活跃 · 面向国际市场',
+        heroRoleSubtitle: '萧墨昼 · 独立创作者 / 视频制作 / 跨文化国际内容探索',
+        heroCopyBioBtn: '一键复制全平台 Bio 合集',
+        heroQrCardBtn: '生成手机扫码名片',
+        portalsHeading: '次元传送门 · 官方阵地',
+        portalsBadge: '4 GLOBAL PLATFORMS',
+        ytTag: '国际主频道',
+        ytQrTitle: '显示 YouTube 二维码',
+        ytDesc: '面向全球观众的影音作品集与长视频主频道。收录高画质视频剪辑、视觉实验与跨次元深度创作企划。',
+        nicoTag: '日区 / ACG',
+        nicoQrTitle: '显示 Niconico 二维码',
+        nicoDesc: '日本 Niconico 动画投稿与二次元核心创作据点。在弹幕共振中分享 MAD、音MAD 与亚文化灵感。',
+        xTag: '全球动态',
+        xQrTitle: '显示 X 主页二维码',
+        xDesc: '国际化社交动态、WIP 工程预览与灵感速记。连接海外创作者社区与实时跨语境互动。',
+        xhsTitle: '小红书 / REDnote',
+        xhsTag: '国内主阵地',
+        xhsQrTitle: '显示小红书扫码直达',
+        xhsDesc: '中文主活跃阵地。分享图文视觉笔记、创作幕后花絮、调色灵感与高浓度日常记录。',
+        copyLinkBtn: '一键复制链接',
+        visitBtn: '前往主页',
+        showcaseHeading: '精选动态 · Featured Showcase',
+        showcaseBadge: 'YouTube 最新动态',
+        showcaseDate: '2026年12月1日 发布',
+        showcaseTitle: '【萧墨昼 / mozzo】次元边界重构：2026 冬季特别影像与创作手记',
+        showcaseDesc: '本期视频收录了近期在动态视觉、音画同步与跨文化亚文化剪辑上的全新尝试。欢迎前往频道观看完整高清版本，并在评论区留下你的弹幕与反馈！',
+        showcaseNotesTitle: '✦ 跨国同步分发与制作说明：',
+        showcaseNote1: '国际主线高清完整版已同步更新至 YouTube (@mozzomozzo-l3n)',
+        showcaseNote2: '日本二次元弹幕互动版本同步投递至 Niconico (ID: 145941908)',
+        showcaseNote3: '分镜草图、工程调色参数及日常花絮已发布于小红书与 X (@mozzo147258)',
+        showcaseWatchBtn: '前往 YouTube 观看',
+        showcaseExpandBtn: '展开作品简介',
+        showcaseCollapseBtn: '收起作品简介',
+        footerContactLabel: '国际商务与创作联络：',
+        qrModalTitle: '移动端扫码直达',
+        qrModalSubtitle: '使用手机相机或对应 App 扫描下方二维码',
+        qrTabHub: '本页',
+        qrTabXhs: '小红书',
+        qrCopyBtn: '复制当前二维码链接',
+        closeBtn: '关闭',
+        contactModalTitle: '留言与国际合作 · Contact',
+        contactModalSubtitle: '向 mozzo (萧墨昼) 发送跨国企划邀请或次元电波',
+        contactEmailLabel: 'CREATOR EMAIL / 合作邮箱',
+        sendMailBtn: '发邮件',
+        copyEmailBtn: '复制邮箱',
+        formNameLabel: '你的称呼 / ID / 地区',
+        formNamePlaceholder: '例如：来自 Tokyo / LA 的观众或品牌方',
+        formTopicLabel: '合作类型 / 留言主题',
+        topicOpt1: '国际视频联合创作 / 跨区企划联动',
+        topicOpt2: '剪辑 / 视觉委托 / 品牌推广咨询',
+        topicOpt3: '粉丝应援 / 作品反馈',
+        topicOpt4: '其他跨次元交流',
+        formMsgLabel: '留言内容',
+        formMsgPlaceholder: '支持中文 / English / 日本語 留言...',
+        formSubmitBtn: '发送快捷留言并生成回执',
+        mailtoSubject: '【国际合作/留言】致 mozzo (萧墨昼)',
+        toastCopiedPrefix: '已复制 ',
+        toastBioCopied: '已复制全平台 Bio 链接与合作邮箱！',
+        toastReceiptCopied: '留言已复制！可发送至 mozzo1472580@gmail.com',
+        toastThemeDark: '已切换至深邃暗夜模式',
+        toastThemeLight: '已切换至清透日间模式',
+        toastAvatarPulse: '✦ 萧墨昼 · 次元声波共鸣已触发',
+        toastLangChanged: '已切换至简体中文',
+        linkLabels: {
+          youtube: 'YouTube 频道链接',
+          niconico: 'Niconico 主页链接',
+          x: 'X (Twitter) 链接',
+          xhs: '小红书主页链接',
+          email: '合作邮箱 mozzo1472580@gmail.com'
+        },
+        qrTitles: {
+          hub: 'mozzo (萧墨昼) · 个人导航主页',
+          youtube: 'YouTube (@mozzomozzo-l3n)',
+          niconico: 'Niconico (萧墨昼 / ID: 145941908)',
+          x: 'X / Twitter (@mozzo147258)',
+          xhs: '小红书 / REDnote (mozzo)'
+        },
+        signatures: [
+          '立足中国 · 面向全球，在光影与声波交界处创作。',
+          '视频制作 / 视觉剪辑 / 跨文化亚文化灵感实验室 ✦',
+          '欢迎通过 YouTube · Niconico · X · 小红书 与我连结。',
+          'Creative Mode: ON — 持续探索跨国界视觉叙事。'
+        ],
+        bioBundle: (urls) => [
+          '✦ mozzo / 萧墨昼 | 独立创作者 · 中国活跃 · 面向国际市场',
+          `▶ YouTube: ${urls.youtube}`,
+          `▶ Niconico (ID: 145941908): ${urls.niconico}`,
+          `▶ X (Twitter): ${urls.x}`,
+          `▶ 小红书: ${urls.xhs}`,
+          '✉ 国际合作邮箱: mozzo1472580@gmail.com'
+        ].join('\n')
+      },
 
-    // Particle background
-    const canvas = document.getElementById('particleCanvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
+      en: {
+        pageTitle: 'mozzo (Xiao Mozhou) | Cross-Border Independent Creator',
+        navCopyBtn: 'Copy Bio',
+        navCopyTitle: 'Copy all social links & Bio bundle',
+        navQrBtn: 'QR Pass',
+        navQrTitle: 'Scan QR Code on Mobile',
+        navContactBtn: 'Contact / Collab',
+        themeBtnTitle: 'Toggle Dark / Light Theme',
+        avatarPulseTitle: 'Click to trigger audio resonance',
+        heroStatusBadge: 'Creative Mode · Active',
+        heroGlobalBadge: 'CN-Based · Creating for Global Market',
+        heroRoleSubtitle: 'mozzo (Xiao Mozhou) · Independent Video Creator & Cross-Cultural Visual Explorer',
+        heroCopyBioBtn: 'Copy Full Bio & Links',
+        heroQrCardBtn: 'Mobile QR Business Card',
+        portalsHeading: 'Dimension Portals · Official Channels',
+        portalsBadge: '4 GLOBAL PLATFORMS',
+        ytTag: 'Global Main',
+        ytQrTitle: 'Show YouTube QR Code',
+        ytDesc: 'Main global video portfolio & long-form channel. Featuring high-craft video editing, visual experiments, and cross-dimensional creative projects.',
+        nicoTag: 'JP / ACG',
+        nicoQrTitle: 'Show Niconico QR Code',
+        nicoDesc: 'Niconico Douga creator hub for Japanese ACG & danmaku culture. Sharing MADs, otoMADs, and subculture visual remixes.',
+        xTag: 'Global Feed',
+        xQrTitle: 'Show X Profile QR Code',
+        xDesc: 'International social feed, WIP project previews, and late-night creative sparks connecting global creator communities.',
+        xhsTitle: 'Xiaohongshu / REDnote',
+        xhsTag: 'CN Hub',
+        xhsQrTitle: 'Show Xiaohongshu QR Code',
+        xhsDesc: 'Primary Chinese creative hub. Sharing visual storyboards, behind-the-scenes color grading notes, and daily aesthetics.',
+        copyLinkBtn: 'Copy Link',
+        visitBtn: 'Visit Profile',
+        showcaseHeading: 'Featured Showcase · Latest Drop',
+        showcaseBadge: 'YouTube Release',
+        showcaseDate: 'Released Dec 1, 2026',
+        showcaseTitle: '[mozzo / Xiao Mozhou] Reconstructing Boundaries: 2026 Winter Visual Anthology',
+        showcaseDesc: 'Showcasing recent breakthroughs in motion aesthetics, audio-visual synchronization, and cross-cultural subculture editing. Watch in HD on YouTube and drop your thoughts!',
+        showcaseNotesTitle: '✦ Multi-Region Distribution & Production Notes:',
+        showcaseNote1: 'Full international HD edition available on YouTube (@mozzomozzo-l3n)',
+        showcaseNote2: 'Japanese ACG danmaku edition synced to Niconico (ID: 145941908)',
+        showcaseNote3: 'Storyboards, LUT grading notes & WIP clips posted on Xiaohongshu & X (@mozzo147258)',
+        showcaseWatchBtn: 'Watch on YouTube',
+        showcaseExpandBtn: 'Production Notes',
+        showcaseCollapseBtn: 'Hide Notes',
+        footerContactLabel: 'International Business & Collab: ',
+        qrModalTitle: 'Mobile QR Quick-Scan',
+        qrModalSubtitle: 'Scan with your phone camera or native app to jump directly',
+        qrTabHub: 'Hub',
+        qrTabXhs: 'REDnote',
+        qrCopyBtn: 'Copy Active QR URL',
+        closeBtn: 'Close',
+        contactModalTitle: 'Contact & Global Collaboration',
+        contactModalSubtitle: 'Send international project inquiries or creative signals to mozzo',
+        contactEmailLabel: 'CREATOR BUSINESS EMAIL',
+        sendMailBtn: 'Email',
+        copyEmailBtn: 'Copy Email',
+        formNameLabel: 'Your Name / Handle / Region',
+        formNamePlaceholder: 'e.g., Alex from LA / Studio in Tokyo',
+        formTopicLabel: 'Inquiry Type / Subject',
+        topicOpt1: 'International Video Collab / Cross-Border Project',
+        topicOpt2: 'Video Editing / Visual Commission / Sponsorship',
+        topicOpt3: 'Viewer Support / Creative Feedback',
+        topicOpt4: 'Other Cross-Dimensional Inquiry',
+        formMsgLabel: 'Message',
+        formMsgPlaceholder: 'Write your message in English, 中文, or 日本語...',
+        formSubmitBtn: 'Format Message & Copy Receipt',
+        mailtoSubject: 'Collaboration / Inquiry for mozzo',
+        toastCopiedPrefix: 'Copied ',
+        toastBioCopied: 'Copied full multi-platform Bio & email!',
+        toastReceiptCopied: 'Message copied! Ready to send to mozzo1472580@gmail.com',
+        toastThemeDark: 'Switched to Crimson Obsidian Dark Mode',
+        toastThemeLight: 'Switched to Daylight Mode',
+        toastAvatarPulse: '✦ mozzo · Sonic resonance triggered',
+        toastLangChanged: 'Switched to English',
+        linkLabels: {
+          youtube: 'YouTube Channel URL',
+          niconico: 'Niconico Profile URL',
+          x: 'X (Twitter) URL',
+          xhs: 'Xiaohongshu / REDnote URL',
+          email: 'Email mozzo1472580@gmail.com'
+        },
+        qrTitles: {
+          hub: 'mozzo · Official Creator Hub',
+          youtube: 'YouTube (@mozzomozzo-l3n)',
+          niconico: 'Niconico (ID: 145941908)',
+          x: 'X / Twitter (@mozzo147258)',
+          xhs: 'Xiaohongshu / REDnote (mozzo)'
+        },
+        signatures: [
+          'Based in China, creating for the global stage.',
+          'Video Production / Motion Editing / Subculture Visual Lab ✦',
+          'Connect across YouTube · Niconico · X · REDnote.',
+          'Creative Mode: ON — Crafting borderless visual stories.'
+        ],
+        bioBundle: (urls) => [
+          '✦ mozzo (Xiao Mozhou) | Independent Creator · CN-Based / Global Market',
+          `▶ YouTube: ${urls.youtube}`,
+          `▶ Niconico (ID: 145941908): ${urls.niconico}`,
+          `▶ X (Twitter): ${urls.x}`,
+          `▶ Xiaohongshu (REDnote): ${urls.xhs}`,
+          '✉ Business & Collab: mozzo1472580@gmail.com'
+        ].join('\n')
+      },
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
+      ja: {
+        pageTitle: 'mozzo · 蕭墨昼 | クロスボーダー映像クリエイター',
+        navCopyBtn: '一括コピー',
+        navCopyTitle: '全SNSリンクとプロフィールをコピー',
+        navQrBtn: 'QRコード',
+        navQrTitle: 'スマホでQRコードを読み取る',
+        navContactBtn: 'お問い合わせ',
+        themeBtnTitle: 'ダーク / ライトテーマ切替',
+        avatarPulseTitle: 'クリックでサウンド共鳴を再生',
+        heroStatusBadge: '制作進行中 / Creative Mode',
+        heroGlobalBadge: '中国拠点 · グローバル・日本市場向け発信',
+        heroRoleSubtitle: '蕭墨昼 (mozzo) · インディペンデント映像作家 / 動画編集 / クロスカルチャー表現',
+        heroCopyBioBtn: '全SNSプロフィールを一括コピー',
+        heroQrCardBtn: 'スマホ用QR名刺を表示',
+        portalsHeading: '次元ポータル · 公式アカウント',
+        portalsBadge: '4 GLOBAL PLATFORMS',
+        ytTag: 'グローバル本館',
+        ytQrTitle: 'YouTubeのQRコードを表示',
+        ytDesc: '世界中の視聴者に向けた映像作品アーカイブ＆メインチャンネル。高画質MAD、視覚実験、越境クリエイティブ企画を発信中。',
+        nicoTag: 'ニコニコ / ACG',
+        nicoQrTitle: 'ニコニコのQRコードを表示',
+        nicoDesc: 'ニコニコ動画の投稿拠点。弾幕カルチャーと共にMAD・音MADやサブカルチャー映像作品を共有しています。',
+        xTag: 'リアルタイム',
+        xQrTitle: 'XのQRコードを表示',
+        xDesc: 'グローバル向けの最新情報、制作途中のWIPプレビュー、深夜のアイデアメモを発信。海外クリエイターとも交流中。',
+        xhsTitle: '小紅書 / REDnote',
+        xhsTag: '中国メイン拠点',
+        xhsQrTitle: '小紅書のQRコードを表示',
+        xhsDesc: '中国国内でのメイン活動拠点。ビジュアルノート、制作舞台裏、カラーグレーディング記録や日常をシェアしています。',
+        copyLinkBtn: 'リンクをコピー',
+        visitBtn: 'アクセス',
+        showcaseHeading: 'ピックアップ作品 · Featured Showcase',
+        showcaseBadge: 'YouTube 最新公開',
+        showcaseDate: '2026年12月1日 公開',
+        showcaseTitle: '【蕭墨昼 / mozzo】次元境界の再構築：2026 冬季特別映像＆制作ノート',
+        showcaseDesc: 'モーショングラフィックス、音ハメ編集、クロスカルチャー表現における最新の試みを収録。ぜひYouTubeで高画質版をご覧いただき、コメントをお寄せください！',
+        showcaseNotesTitle: '✦ グローバル同時配信＆制作メモ：',
+        showcaseNote1: 'インターナショナル高画質フル版は YouTube (@mozzomozzo-l3n) にて公開中',
+        showcaseNote2: 'ニコニコ弾幕インタラクティブ版は Niconico (ID: 145941908) へ同時投稿',
+        showcaseNote3: '絵コンテ・LUT調色パラメータ・制作裏話は小紅書と X (@mozzo147258) にて公開',
+        showcaseWatchBtn: 'YouTubeで視聴する',
+        showcaseExpandBtn: '作品詳細を見る',
+        showcaseCollapseBtn: '詳細を閉じる',
+        footerContactLabel: '海外案件・コラボのご連絡：',
+        qrModalTitle: 'モバイルQRコード読み取り',
+        qrModalSubtitle: 'スマホのカメラまたは各アプリでスキャンしてください',
+        qrTabHub: '本ページ',
+        qrTabXhs: '小紅書',
+        qrCopyBtn: 'このQRのURLをコピー',
+        closeBtn: '閉じる',
+        contactModalTitle: 'お問い合わせ・コラボ依頼',
+        contactModalSubtitle: 'mozzo (蕭墨昼) への案件相談・越境プロジェクトのご連絡はこちら',
+        contactEmailLabel: 'CREATOR EMAIL / 連絡先メール',
+        sendMailBtn: 'メール作成',
+        copyEmailBtn: 'メールコピー',
+        formNameLabel: 'お名前 / ID / 地域',
+        formNamePlaceholder: '例：東京 / LA からの視聴者・企業担当者様',
+        formTopicLabel: 'お問い合わせ種別',
+        topicOpt1: 'グローバル動画コラボ / 越境プロジェクト企画',
+        topicOpt2: '映像編集・ビジュアル制作依頼 / PR案件',
+        topicOpt3: 'ファンレター / 作品の感想',
+        topicOpt4: 'その他のご連絡',
+        formMsgLabel: 'メッセージ内容',
+        formMsgPlaceholder: '日本語・中文・English で入力できます...',
+        formSubmitBtn: 'メッセージを作成してコピー',
+        mailtoSubject: '【コラボ・案件のご相談】mozzo (蕭墨昼) 様へ',
+        toastCopiedPrefix: 'コピーしました：',
+        toastBioCopied: '全SNSプロフィールと連絡先メールをコピーしました！',
+        toastReceiptCopied: '内容をコピーしました！mozzo1472580@gmail.com 宛にお送りください',
+        toastThemeDark: 'クリムゾン・ダークモードに切り替えました',
+        toastThemeLight: 'ライトモードに切り替えました',
+        toastAvatarPulse: '✦ 蕭墨昼 · 次元サウンド共鳴が発動しました',
+        toastLangChanged: '日本語に切り替えました',
+        linkLabels: {
+          youtube: 'YouTubeチャンネルURL',
+          niconico: 'ニコニコ動画マイページURL',
+          x: 'X (Twitter) URL',
+          xhs: '小紅書 (REDnote) URL',
+          email: 'メールアドレス mozzo1472580@gmail.com'
+        },
+        qrTitles: {
+          hub: 'mozzo (蕭墨昼) · 公式リンクハブ',
+          youtube: 'YouTube (@mozzomozzo-l3n)',
+          niconico: 'ニコニコ動画 (ID: 145941908)',
+          x: 'X / Twitter (@mozzo147258)',
+          xhs: '小紅書 / REDnote (mozzo)'
+        },
+        signatures: [
+          '中国を拠点に、世界へ向けた映像・ビジュアル表現を創作。',
+          '映像制作 / モーション編集 / サブカルチャー視覚実験室 ✦',
+          'YouTube · ニコニコ · X · 小紅書 でお待ちしています。',
+          'Creative Mode: ON — 国境を越える物語をデザインする。'
+        ],
+        bioBundle: (urls) => [
+          '✦ mozzo / 蕭墨昼 | 映像クリエイター · 中国拠点 / グローバル発信',
+          `▶ YouTube: ${urls.youtube}`,
+          `▶ ニコニコ動画 (ID: 145941908): ${urls.niconico}`,
+          `▶ X (Twitter): ${urls.x}`,
+          `▶ 小紅書 (REDnote): ${urls.xhs}`,
+          '✉ お問い合わせ・案件依頼: mozzo1472580@gmail.com'
+        ].join('\n')
+      }
+    };
 
-    function initParticles() {
-      const count = Math.min(70, Math.floor(window.innerWidth / 18));
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        r: Math.random() * 1.6 + 0.4
-      }));
-    }
-    initParticles();
+    let currentLang = localStorage.getItem('mozzo_lang') || 'zh';
+    if (!I18N[currentLang]) currentLang = 'zh';
 
-    function drawParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // ==========================================
+    // 2. EXACT PLATFORM LINKS & DATA REGISTRY
+    // ==========================================
+    const PLATFORM_URLS = {
+      hub: window.location.href.startsWith('http') ? window.location.href : 'https://x.com/mozzo147258',
+      youtube: 'https://youtube.com/@mozzomozzo-l3n?si=jXRE8PXlpPYvZU0v',
+      niconico: 'https://www.nicovideo.jp/user/145941908?ref=androidapp_other',
+      x: 'https://x.com/mozzo147258',
+      xhs: 'https://xhslink.com/o/9i6LH5iq1FO'
+    };
 
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
+    let currentQrKey = 'hub';
 
-        const dx = p.x - mouseX;
-        const dy = p.y - mouseY;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 120) {
-          p.x += dx / dist * 0.6;
-          p.y += dy / dist * 0.6;
+    // ==========================================
+    // 3. LANGUAGE SWITCHING ENGINE
+    // ==========================================
+    function setLanguage(lang, notify = true) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      localStorage.setItem('mozzo_lang', lang);
+
+      const dict = I18N[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      document.title = dict.pageTitle;
+
+      // Update active pill styling
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.dataset.langBtn === lang) {
+          btn.className = 'lang-btn px-2 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-bold bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'lang-btn px-2 py-1 rounded-lg text-[11px] sm:text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 hover:text-red-500 dark:hover:text-rose-300 transition-all';
         }
-
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(220, 38, 38, 0.55)';
-        ctx.fill();
       });
 
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i];
-          const b = particles[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 110) {
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(190, 18, 60, ${0.12 * (1 - d / 110)})`;
-            ctx.stroke();
-          }
+      // Translate text nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
         }
+      });
+
+      // Translate title tooltips
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (dict[key]) {
+          el.setAttribute('title', dict[key]);
+        }
+      });
+
+      // Translate input placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      // Update Showcase toggle button state text accurately
+      const details = document.getElementById('showcaseDetails');
+      const toggleLabel = document.getElementById('toggleDetailsLabel');
+      if (details && toggleLabel) {
+        toggleLabel.textContent = details.classList.contains('hidden')
+          ? dict.showcaseExpandBtn
+          : dict.showcaseCollapseBtn;
       }
 
-      requestAnimationFrame(drawParticles);
-    }
-    drawParticles();
+      // Update mailto links with localized subject
+      const mailHref = `mailto:mozzo1472580@gmail.com?subject=${encodeURIComponent(dict.mailtoSubject)}`;
+      const mailLink = document.getElementById('directMailtoLink');
+      const mailBtn = document.getElementById('directMailtoBtn');
+      if (mailLink) mailLink.href = mailHref;
+      if (mailBtn) mailBtn.href = mailHref;
 
-    // QR code
-    new QRious({
-      element: document.getElementById('qrCode'),
-      value: 'mailto:mozzo1472580@gmail.com',
-      size: 112,
-      level: 'M'
+      // Refresh QR title if open
+      const qrTitleEl = document.getElementById('qrPlatformTitle');
+      if (qrTitleEl && dict.qrTitles[currentQrKey]) {
+        qrTitleEl.textContent = dict.qrTitles[currentQrKey];
+      }
+
+      // Restart typewriter cleanly in new language
+      resetTypewriter();
+
+      if (notify) {
+        showToast(dict.toastLangChanged);
+      }
+    }
+
+    // ==========================================
+    // 4. CLIPBOARD UTILITY (iFrame-safe execCommand fallback)
+    // ==========================================
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let success = false;
+      try {
+        success = document.execCommand('copy');
+      } catch (err) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+      return success;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const badgeColor = type === 'success'
+        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+        : 'bg-red-500/20 text-rose-300 border-red-500/40';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900/95 dark:bg-[#19080c]/95 text-white border border-red-500/25 shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <span class="w-5 h-5 rounded-full flex items-center justify-center border ${badgeColor} shrink-0">✓</span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function copySingleLink(url, labelKeyOrText) {
+      const dict = I18N[currentLang];
+      const label = (dict.linkLabels && dict.linkLabels[labelKeyOrText]) || labelKeyOrText;
+      copyTextToClipboard(url);
+      showToast(`${dict.toastCopiedPrefix}${label}`);
+    }
+
+    function copyAllBioLinks() {
+      const dict = I18N[currentLang];
+      copyTextToClipboard(dict.bioBundle(PLATFORM_URLS));
+      showToast(dict.toastBioCopied);
+    }
+
+    // ==========================================
+    // 5. QR CODE MODAL LOGIC
+    // ==========================================
+    function openQrModal(platformKey = 'hub') {
+      const modal = document.getElementById('qrModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateQrPlatform(platformKey);
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qrModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateQrPlatform(key) {
+      currentQrKey = key;
+      const dict = I18N[currentLang];
+      const targetUrl = PLATFORM_URLS[key] || PLATFORM_URLS.hub;
+      const targetTitle = dict.qrTitles[key] || dict.qrTitles.hub;
+
+      // Update active tab styling
+      document.querySelectorAll('.qr-tab').forEach(btn => {
+        if (btn.dataset.qrTab === key) {
+          btn.className = 'qr-tab py-2 rounded-xl transition-all bg-red-600 text-white font-semibold shadow-sm';
+        } else {
+          btn.className = 'qr-tab py-2 rounded-xl transition-all text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5';
+        }
+      });
+
+      document.getElementById('qrPlatformTitle').textContent = targetTitle;
+      document.getElementById('qrPlatformUrl').textContent = targetUrl;
+
+      // Render crisp QR code using QRious
+      if (window.QRious) {
+        new QRious({
+          element: document.getElementById('qrCanvas'),
+          value: targetUrl,
+          size: 184,
+          level: 'M',
+          background: '#ffffff',
+          foreground: '#090d16'
+        });
+      }
+    }
+
+    function copyCurrentQrUrl() {
+      const dict = I18N[currentLang];
+      const targetUrl = PLATFORM_URLS[currentQrKey] || PLATFORM_URLS.hub;
+      const targetTitle = dict.qrTitles[currentQrKey] || dict.qrTitles.hub;
+      copySingleLink(targetUrl, targetTitle);
+    }
+
+    // ==========================================
+    // 6. CONTACT MODAL & SHOWCASE EXPAND
+    // ==========================================
+    function openContactModal() {
+      const modal = document.getElementById('contactModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contactModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const dict = I18N[currentLang];
+      const name = document.getElementById('senderName').value.trim();
+      const topicSelect = document.getElementById('messageTopic');
+      const topicText = topicSelect.options[topicSelect.selectedIndex].text;
+      const content = document.getElementById('messageContent').value.trim();
+
+      const formattedReceipt = `To: mozzo / 萧墨昼 (mozzo1472580@gmail.com)\nFrom: ${name}\nSubject: ${topicText}\nMessage:\n${content}`;
+      copyTextToClipboard(formattedReceipt);
+
+      closeContactModal();
+      e.target.reset();
+      showToast(dict.toastReceiptCopied);
+    }
+
+    function toggleShowcaseDetails() {
+      const dict = I18N[currentLang];
+      const details = document.getElementById('showcaseDetails');
+      const label = document.getElementById('toggleDetailsLabel');
+      const icon = document.getElementById('toggleDetailsIcon');
+      const isHidden = details.classList.contains('hidden');
+
+      if (isHidden) {
+        details.classList.remove('hidden');
+        label.textContent = dict.showcaseCollapseBtn;
+        icon.classList.add('rotate-180');
+      } else {
+        details.classList.add('hidden');
+        label.textContent = dict.showcaseExpandBtn;
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    // ==========================================
+    // 7. THEME TOGGLE & AVATAR INTERACTION
+    // ==========================================
+    function toggleTheme() {
+      const dict = I18N[currentLang];
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      showToast(isDark ? dict.toastThemeDark : dict.toastThemeLight);
+    }
+
+    function triggerAvatarPulse() {
+      const dict = I18N[currentLang];
+      const ring = document.getElementById('avatarRing');
+      ring.classList.add('scale-110', 'ring-4', 'ring-red-500/45');
+      showToast(dict.toastAvatarPulse);
+      setTimeout(() => {
+        ring.classList.remove('scale-110', 'ring-4', 'ring-red-500/45');
+      }, 450);
+    }
+
+    // Close modals when clicking backdrop
+    window.addEventListener('click', (e) => {
+      if (e.target.id === 'qrModal') closeQrModal();
+      if (e.target.id === 'contactModal') closeContactModal();
+    });
+
+    // ==========================================
+    // 8. TYPEWRITER SIGNATURE ROTATION
+    // ==========================================
+    let sigIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typewriterTimer = null;
+
+    function resetTypewriter() {
+      if (typewriterTimer) clearTimeout(typewriterTimer);
+      sigIndex = 0;
+      charIndex = 0;
+      isDeleting = false;
+      const el = document.getElementById('typewriterText');
+      if (el) el.textContent = '';
+      runTypewriter();
+    }
+
+    function runTypewriter() {
+      const el = document.getElementById('typewriterText');
+      if (!el) return;
+      const sigList = I18N[currentLang].signatures;
+      const currentPhrase = sigList[sigIndex % sigList.length];
+
+      if (!isDeleting) {
+        el.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === currentPhrase.length) {
+          isDeleting = true;
+          typewriterTimer = setTimeout(runTypewriter, 2400);
+          return;
+        }
+        typewriterTimer = setTimeout(runTypewriter, 60);
+      } else {
+        el.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          isDeleting = false;
+          sigIndex = (sigIndex + 1) % sigList.length;
+          typewriterTimer = setTimeout(runTypewriter, 380);
+          return;
+        }
+        typewriterTimer = setTimeout(runTypewriter, 30);
+      }
+    }
+
+    // ==========================================
+    // 9. RESPONSIVE AMBIENT PARTICLE CANVAS
+    // ==========================================
+    function initParticles() {
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const particleCount = Math.min(48, Math.floor((width * height) / 28000));
+      const particles = [];
+      const colors = ['rgba(239, 68, 68, 0.55)', 'rgba(244, 63, 94, 0.45)', 'rgba(251, 113, 133, 0.35)'];
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          radius: Math.random() * 2 + 0.8,
+          color: colors[i % colors.length]
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+
+          // Subtle crimson constellation line
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(244, 63, 94, ${0.15 * (1 - dist / 120)})`;
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLang, false);
+      initParticles();
     });
   </script>
 </body>
